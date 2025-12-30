@@ -1,5 +1,16 @@
 import pandas as pd
 import streamlit as st
+import zipfile
+import os
+
+# Descomprimir ZIP si no existen los CSV
+if not os.path.exists("parte_1.csv"):
+    with zipfile.ZipFile("parte_1.zip", "r") as zip_ref:
+        zip_ref.extractall(".")
+
+if not os.path.exists("parte_2.csv"):
+    with zipfile.ZipFile("parte_2.zip", "r") as zip_ref:
+        zip_ref.extractall(".")
 
 # Cargar los datos
 df_ventas = pd.read_csv("parte_1.csv")
@@ -256,4 +267,5 @@ with tab4:
         "- Se observa una **estacionalidad clara** a nivel semanal y mensual.\n\n"
         "Estos patrones pueden utilizarse para optimizar campañas comerciales, "
         "gestión de inventario y planificación de promociones."
+
     )
